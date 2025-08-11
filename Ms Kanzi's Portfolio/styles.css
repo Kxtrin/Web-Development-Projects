@@ -1,0 +1,184 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #7e6b6b;
+    color: #333;
+    /* Added to prevent content from being hidden behind the fixed footer */
+    padding-bottom: 80px; 
+    overflow-x: hidden; /* Prevents horizontal scrollbar from the animation */
+}
+
+h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    
+    /* Centering and Animation Styles */
+    text-align: center;
+    position: relative;
+    white-space: nowrap;
+    animation: slide 10s linear infinite;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(-50%);
+    }
+    to {
+        transform: translateX(50%);
+    }
+}
+
+
+nav ul {
+    display: flex;          /* Makes items horizontal */
+    list-style: none;       /* Removes bullet points */
+    padding: 0;             /* Removes default padding */
+    margin: 0;              /* Removes default margin */
+    gap: 20px;              /* Adds space between items */
+}
+
+nav li {
+    display: inline-block;  /* Ensures items stay in line */
+}
+
+nav a {
+    text-decoration: none;  /* Removes underline from links */
+    color: white;           /* Optional: Sets link color */
+    padding: 8px 12px;      /* Adds spacing around links */
+    border-radius: 4px;     /* Optional: Rounded corners */
+}
+
+nav a:hover {
+    background-color: #2c3e50; /* Hover effect */
+}
+
+
+.banner {
+    background-color: lightgray;
+    padding: 15px;
+    text-align: center;
+    margin: 20px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+
+/* Profile Picture Styles */
+.profile-container {
+    position: relative;
+    float: right;
+    margin: 10px;
+    z-index: 100;
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.profile-pic:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+a {
+    color: #3e3e3e;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Animated Footer */
+.footnote {
+    /* Updated for a sticky footer */
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    font-size: 0.9em;
+    text-align: center;
+    background-color: #2c3e50;
+    color: white;
+    
+    overflow: hidden;
+    border-radius: 0; /* Changed to make it a full-width bar */
+    white-space: nowrap;
+}
+
+.footnote::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: footerSlide 3s infinite;
+}
+
+@keyframes footerSlide {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+.footnote p {
+    display: inline-block;
+    animation: marquee 15s linear infinite;
+}
+
+p strong {
+    color: #2c3e50;
+}
+
+
+iframe {
+    max-width: 100%;
+    margin: 20px 0;
+}
+
+
+.cv-button {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+    transition: background-color 0.3s;
+}
+
+.cv-button:hover {
+    background-color: #2980b9;
+    text-decoration: none;
+}
+
+.contact-logo {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
